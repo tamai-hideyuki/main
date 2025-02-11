@@ -10,12 +10,12 @@ services:
       - ./.ssh:/root/.ssh            # SSH設定（必要な場合）
       - ./docs:/var/www/html/docs    # ドキュメント用ディレクトリ
     environment:
-      - DB_CONNECTION=pgsql
-      - DB_HOST=techtinic-db         # db サービス名に合わせる
-      - DB_PORT=5432
-      - DB_DATABASE=techtinic_db
-      - DB_USERNAME=techtinic_user
-      - DB_PASSWORD=***REMOVED***
+    - DB_CONNECTION=pgsql
+    - DB_HOST=techtinic-db
+    - DB_PORT=5432
+    - DB_DATABASE=techtinic_db
+    - DB_USERNAME=hideyuki
+    - DB_PASSWORD=***REMOVED***
     depends_on:
       - db
 
@@ -37,7 +37,7 @@ services:
     container_name: techtinic-db     # ユニークなコンテナ名
     image: postgres:13
     environment:
-      POSTGRES_USER: techtinic_user
+      POSTGRES_USER: hideyuki
       POSTGRES_PASSWORD: ***REMOVED***
       POSTGRES_DB: techtinic_db
     ports:
