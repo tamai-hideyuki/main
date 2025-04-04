@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Tetris;
 
-use App\Http\Controllers\Controller\Tetris;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Score;
 
