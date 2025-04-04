@@ -17,7 +17,7 @@
     <div class="card">
         <h2>CHAT</h2>
         <p>対話形式メモ帳<br>↓<br>IndexedDB</p>
-        <a href="{{ url('/techtinic') }}">Go to Chat</a>
+        <a href="{{ url('/chat') }}">Go to Chat</a>
     </div>
     <div class="card">
         <h2>GAME</h2>

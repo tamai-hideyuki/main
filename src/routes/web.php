@@ -32,7 +32,7 @@ Route::get('/main', function () {
 //-------------------------------------
 //TechtinicChat用のページ
 Route::get('/chat', function () {
-    return view('chat.index');
+    return view('techtinic.chat');
 });
 
 Route::get('/chat-data', [ChatDataController::class, 'index']);

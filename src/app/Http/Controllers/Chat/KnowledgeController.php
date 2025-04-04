@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers\Chat;
 
-use App\Models\Category;
+use App\Http\Controllers\Controller;
+use App\Models\chat\Category;
 use App\Models\Knowledge;
 use App\Models\Tag;
 use App\Services\SystemStatusService;

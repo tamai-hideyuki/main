@@ -4,7 +4,7 @@ const CACHE_NAME = 'main-cache-v1';
 const urlsToCache = [
     '/',                        // トップページ
     '/main',                    // メインページ
-    '/techtinic',                    // チャットページ
+    '/chat',                    // チャットページ
     '/game',                    // ゲームトップページ
     '/ec',                      // ECサイトページ
     '/url',                     // お気に入り用ページ
