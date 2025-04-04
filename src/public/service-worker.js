@@ -5,20 +5,21 @@ const urlsToCache = [
     '/',                        // トップページ
     '/main',                    // メインページ
     '/techtinic',                    // チャットページ
+    '/techtinic/indexedDBUtil.js',   // チャット用JS
     '/game',                    // ゲームトップページ
     '/ec',                      // ECサイトページ
     '/url',                     // お気に入り用ページ
     '/css/mainPageStyles.css',  // CSS
     '/quotes.json',             // 名言リストJSON
-    '/tetris',                  // テトリスページ
+    '/images/icons/icon-192x192.png', // アイコン
+    '/images/icons/icon-512x512.png', // アイコン
+    '/tetris',             // テトリスページ
     '/js/tetris/main.js',
     '/js/tetris/score.js',
     '/js/tetris/piece.js',
     '/js/tetris/game.js',
     '/js/tetris/renderer.js',
     '/js/tetris/board.js',
-    '/images/icons/icon-192x192.png', // アイコン
-    '/images/icons/icon-512x512.png', // アイコン
 ];
 
 // タイムアウト付き fetch 関数（デフォルトは5000ms）
