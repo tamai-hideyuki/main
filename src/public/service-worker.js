@@ -5,7 +5,6 @@ const urlsToCache = [
     '/',                        // トップページ
     '/main',                    // メインページ
     '/techtinic',                    // チャットページ
-    '/techtinic/indexedDBUtil.js',   // チャット用JS
     '/game',                    // ゲームトップページ
     '/ec',                      // ECサイトページ
     '/url',                     // お気に入り用ページ
