@@ -71,7 +71,7 @@ window.loadPopupCSS = loadPopupCSS;
   IndexedDB 初期化（バージョン2に統一）
 --------------------------------------*/
 async function initDB() {
-    const db = await openDB('techtinic-db', 2, {
+    const db = await openDB('main-db', 2, {
         upgrade(db, oldVersion, newVersion, transaction) {
             if (!db.objectStoreNames.contains('knowledge')) {
                 const store = db.createObjectStore('knowledge', { keyPath: 'id', autoIncrement: true });
@@ -145,13 +145,13 @@ async function getChatMessages() {
 
 // UI 更新関数
 function updateChatUI(messages) {
-    const chatList = document.getElementById('chat-list');
+    const chatList = document.getElementById('techtinic-list');
     if (chatList) {
         chatList.innerHTML = '';
         messages.sort((a, b) => a.timestamp - b.timestamp);
         messages.forEach(msg => {
             const msgDiv = document.createElement('div');
-            msgDiv.className = 'chat-message';
+            msgDiv.className = 'techtinic-message';
             msgDiv.textContent = `${new Date(msg.timestamp).toLocaleTimeString()}: ${msg.message}`;
             chatList.appendChild(msgDiv);
         });
@@ -633,8 +633,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     await displayChatMessages();
 
     // チャット送信ボタンの設定
-    const chatSendBtn = document.getElementById('chat-send-btn');
-    const chatInput = document.getElementById('chat-input');
+    const chatSendBtn = document.getElementById('techtinic-send-btn');
+    const chatInput = document.getElementById('techtinic-input');
     if (chatSendBtn && chatInput) {
         chatSendBtn.addEventListener('click', async () => {
             const message = chatInput.value.trim();

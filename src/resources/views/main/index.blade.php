@@ -17,7 +17,7 @@
     <div class="card">
         <h2>CHAT</h2>
         <p>対話形式メモ帳<br>↓<br>IndexedDB</p>
-        <a href="{{ url('/chat') }}">Go to Chat</a>
+        <a href="{{ url('/techtinic') }}">Go to Chat</a>
     </div>
     <div class="card">
         <h2>GAME</h2>
@@ -65,12 +65,12 @@
 
             // サービスワーカーの登録
             if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('/service-worker.js')
-                    .then(registration => {
-                        console.log('Service Worker registered with scope: ', registration.scope);
+                navigator.serviceWorker.register('/service-worker.js', { type: 'module' })
+                    .then(function(registration) {
+                        console.log('Service Worker registered with scope:', registration.scope);
                     })
-                    .catch(error => {
-                        console.log('Service Worker registration failed:', error);
+                    .catch(function(error) {
+                        console.error('Service Worker registration failed:', error);
                     });
             }
         </script>

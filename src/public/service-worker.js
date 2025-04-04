@@ -1,12 +1,11 @@
+import { openDB } from '/js/idb.min.js';
 
-importScripts('/js/idb.min.js');
-
-const CACHE_NAME = 'techtinic-cache-v1';
+const CACHE_NAME = 'main-cache-v1';
 const urlsToCache = [
     '/',                        // トップページ
     '/main',                    // メインページ
-    '/chat',                    // チャットページ
-    '/chat/indexedDBUtil.js',   // チャット用JS
+    '/techtinic',                    // チャットページ
+    '/techtinic/indexedDBUtil.js',   // チャット用JS
     '/game',                    // ゲームトップページ
     '/ec',                      // ECサイトページ
     '/url',                     // お気に入り用ページ
@@ -67,8 +66,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
 
-    // /api/chat へのリクエストは IndexedDB を利用してチャット処理を行う
-    if (url.pathname.startsWith('/api/chat')) {
+    // /api/techtinic へのリクエストは IndexedDB を利用してチャット処理を行う
+    if (url.pathname.startsWith('/api/techtinic')) {
         event.respondWith(
             (async function() {
                 let reqBodyText = "";
@@ -115,7 +114,7 @@ self.addEventListener('fetch', (event) => {
 
 // IndexedDB の初期化（バージョン2に統一）
 async function initDB() {
-    const db = await openDB('techtinic-db', 2, {
+    const db = await openDB('main-db', 2, {
         upgrade(db, oldVersion, newVersion, transaction) {
             if (!db.objectStoreNames.contains('knowledge')) {
                 const store = db.createObjectStore('knowledge', { keyPath: 'id', autoIncrement: true });

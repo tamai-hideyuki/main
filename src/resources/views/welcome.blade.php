@@ -127,6 +127,20 @@
                         Laravel v{{ Illuminate\Foundation\Application::VERSION }} (PHP v{{ PHP_VERSION }})
                     </div>
                 </div>
+                <script>
+                    if ('serviceWorker' in navigator) {
+                        navigator.serviceWorker.register('/service-worker.js', {
+                            type: 'module',   // ES モジュールとして読み込む場合
+                            scope: '/'        // 適用されるスコープ（ここではサイト全体）
+                        })
+                            .then(function(registration) {
+                                console.log('Service Worker registered with scope:', registration.scope);
+                            })
+                            .catch(function(error) {
+                                console.error('Service Worker registration failed:', error);
+                            });
+                    }
+                </script>
             </div>
         </div>
     </body>

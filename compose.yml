@@ -1,35 +1,32 @@
-version: '3.8'
 services:
   # PHP (Laravel) サービス
   app:
-    container_name: techtinic-app
+    container_name: ${APP_CONTAINER_NAME}
     build:
       context: .
       dockerfile: ./docker/php/Dockerfile
     volumes:
       - ./src:/var/www/html
       - storage-data:/var/www/html/storage
-      - ./.ssh:/root/.ssh
-      - ./docs:/var/www/html/docs
     environment:
-      - DB_CONNECTION=pgsql
-      - DB_HOST=techtinic-db
-      - DB_PORT=5432
-      - DB_DATABASE=techtinic_db
-      - DB_USERNAME=hideyuki
-      - DB_PASSWORD=***REMOVED***
+      - DB_CONNECTION=${DB_CONNECTION}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_DATABASE=${DB_DATABASE}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
     depends_on:
       - db
     command: bash -c "mkdir -p /var/www/html/storage/logs /var/www/html/storage/framework/views && chown -R www-data:www-data /var/www/html/storage && php-fpm"
 
   # nginx サービス（HTTPS対応）
   web:
-    container_name: techtinic-nginx
+    container_name: ${WEB_CONTAINER_NAME}
     build:
       context: .
       dockerfile: ./docker/nginx/Dockerfile
     ports:
-      - '8080:443'
+      - "${WEB_HOST_PORT}:${WEB_CONTAINER_PORT}"
     volumes:
       - ./src:/var/www/html
       - storage-data:/var/www/html/storage
@@ -39,22 +36,17 @@ services:
 
   # PostgreSQL サービス
   db:
-    container_name: techtinic-db
+    container_name: ${DB_CONTAINER_NAME}
     image: postgres:13
     environment:
-      POSTGRES_USER: hideyuki
-      POSTGRES_PASSWORD: ***REMOVED***
-      POSTGRES_DB: techtinic_db
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - '5433:5432'
+      - "${DB_HOST_PORT}:${DB_CONTAINER_PORT}"
     volumes:
-      - techtinic-db-volume:/var/lib/postgresql/data
-
-  # ﾛｸﾞｲﾝするなら：docker exec -it techtinic-db psql -U hideyuki -d techtinic_db
-
-  # Puppeteer ベースの Service Worker テスト用コンテナ
-  # テスト用のコンテナが必要なくなったので削除したよ。
+      - main-db-volume:/var/lib/postgresql/data
 
 volumes:
-  techtinic-db-volume:
+  main-db-volume:
   storage-data:

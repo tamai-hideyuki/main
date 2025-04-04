@@ -18,6 +18,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('chat:run', function (){
+Artisan::command('techtinic:run', function (){
     $this->call('App\Console\Commands\ChatCommand');
 })->describe('CLI上でAIパートナーと会話する');

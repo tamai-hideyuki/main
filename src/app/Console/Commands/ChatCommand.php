@@ -9,7 +9,7 @@ use App\Models\Tag;
 
 class ChatCommand extends Command
 {
-    protected $signature = 'chat:run';
+    protected $signature = 'techtinic:run';
     protected $description = 'CLI上でTechtinicと会話する';
     protected $aiEngine;
     private $currentStage = 'default';

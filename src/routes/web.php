@@ -1,9 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Chat\ChatDataController;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Response;
+use App\Http\Controllers\Chat\ChatDataController;
 use App\Http\Controllers\Tetris\TetrisController;
 
 /*
@@ -11,10 +11,13 @@ use App\Http\Controllers\Tetris\TetrisController;
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| ここではWebアプリケーションのページ表示用ルートを登録
+| このファイルでは、Webアプリケーションのページ表示やリソース配信のルートを
+| 定義しています。各ルートはビューの表示、コントローラーの呼び出し、または
+| ファイルの配信を行います。
 |
 */
 
+// トップページ
 Route::get('/', function () {
     return view('welcome');
 });
@@ -26,13 +29,14 @@ Route::get('/main', function () {
 });
 
 //-------------------------------------
-// TechtinicChatのWebページ
-Route::get('/chat', function () {
-    return view('chat.index');
+// TechtinicChat 関連のルート
+Route::get('/techtinic', function () {
+    return view('techtinic.chat');
 });
 
-Route::get('/chat/indexedDBUtil.js', function () {
-    $path = resource_path('views/chat/indexedDBUtil.js');
+// TechtinicChat 用の JavaScript ファイル配信
+Route::get('/techtinic/indexedDBUtil.js', function () {
+    $path = resource_path('views/techtinic/indexedDBUtil.js');
     if (!File::exists($path)) {
         abort(404);
     }
@@ -42,23 +46,25 @@ Route::get('/chat/indexedDBUtil.js', function () {
     ]);
 });
 
-// `chat-data-view` はWebページとして利用
-Route::get('/chat-data-view', function () {
-    return view('chat.data');
+// TechtinicChat のデータ表示用ページと API
+Route::get('/techtinic-data-view', function () {
+    return view('techtinic.data');
 });
+Route::get('/techtinic-data', [ChatDataController::class, 'index']);
 
 //-------------------------------------
-// Gameページ
+// ゲーム関連のルート
+// ゲームトップページ
 Route::get('/game', function () {
     return view('game.index');
 });
 
-//テトリス用ページ
+// テトリス用ページ（表示とスコア送信）
 Route::get('/tetris', [TetrisController::class, 'index']);
 Route::post('/tetris/score', [TetrisController::class, 'storeScore']);
 
 //-------------------------------------
-// ECサイトページ
+// ECサイト関連のルート
 Route::get('/ec', function () {
     return view('ec.index');
 });

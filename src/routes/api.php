@@ -21,7 +21,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 // Chat関連のAPIルート
-Route::prefix('chat')->group(function () {
+Route::prefix('techtinic')->group(function () {
     Route::get('/messages', [ChatMessageController::class, 'index']);
     Route::post('/messages', [ChatMessageController::class, 'store']);
     Route::put('/messages/{id}', [ChatMessageController::class, 'update']);

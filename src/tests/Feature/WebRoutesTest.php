@@ -20,33 +20,33 @@ class WebRoutesTest extends TestCase
     }
 
     /**
-     * /chat/knowledge ルートの検証
+     * /techtinic/knowledge ルートの検証
      */
     public function test_chat_knowledge_route()
     {
-        $response = $this->get('/chat/knowledge');
+        $response = $this->get('/techtinic/knowledge');
         $response->assertStatus(200);
     }
 
     /**
-     * /chat ルート（GET）の検証
-     * チャット画面（例: techtinic.chat ビュー）が正しく表示されるか検証
+     * /techtinic ルート（GET）の検証
+     * チャット画面（例: techtinic.techtinic ビュー）が正しく表示されるか検証
      */
     public function test_chat_page_displays_chat_view()
     {
-        $response = $this->get('/chat');
+        $response = $this->get('/techtinic');
         $response->assertStatus(200)
             ->assertSee('Techtinic Chat'); // ヘッダー等の主要テキスト
     }
 
     /**
-     * /chat ルート（POST）の検証
+     * /techtinic ルート（POST）の検証
      * チャットAPIが正しいJSONレスポンスを返すか検証
      */
     public function test_chat_api_endpoint_returns_json()
     {
         $payload = ['message' => 'Test message'];
-        $response = $this->postJson('/chat', $payload);
+        $response = $this->postJson('/techtinic', $payload);
         $response->assertStatus(200)
             ->assertJsonStructure(['response', 'mode']);
     }
