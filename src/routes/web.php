@@ -34,6 +34,13 @@ Route::get('/main', function () {
 Route::get('/chat', function () {
     return view('techtinic.chat');
 });
+Route::get('/knowledge', function () {
+    return view('knowledge.knowledge');
+});
+Route::get('/teach', function () {
+    return view('knowledge.teach');
+});
+
 
 Route::get('/chat-data', [ChatDataController::class, 'index']);
 Route::get('/chat-data-view', function(){
