@@ -30,16 +30,15 @@ Route::get('/main', function () {
 });
 
 //-------------------------------------
-// TechtinicChat 関連のルート
-Route::get('/techtinic', function () {
-    return view('techtinic.chat');
+//TechtinicChat用のページ
+Route::get('/chat', function () {
+    return view('chat.index');
 });
 
-// TechtinicChat のデータ表示用ページと API
-Route::get('/techtinic-data-view', function () {
-    return view('techtinic.data');
+Route::get('/chat-data', [ChatDataController::class, 'index']);
+Route::get('/chat-data-view', function(){
+    return view('chat.data');
 });
-Route::get('/techtinic-data', [ChatDataController::class, 'index']);
 
 //-------------------------------------
 // ゲーム関連のルート
