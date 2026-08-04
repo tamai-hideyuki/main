@@ -20,7 +20,17 @@ services:
       - "8081:${WEB_PORT}"
     depends_on:
       - db
-    command: bash -c "mkdir -p /var/www/html/storage/logs /var/www/html/storage/framework/views && chown -R www-data:www-data /var/www/html/storage && php-fpm"
+    # storage には名前付きボリュームを被せているため、リポジトリ側の storage 雛形が
+    # 隠れてしまう。Laravel が必要とするディレクトリを起動時に必ず作り直す。
+    command: >
+      bash -c "mkdir -p
+      /var/www/html/storage/logs
+      /var/www/html/storage/framework/views
+      /var/www/html/storage/framework/sessions
+      /var/www/html/storage/framework/cache/data
+      /var/www/html/storage/app/public
+      && chown -R www-data:www-data /var/www/html/storage
+      && php-fpm"
 
   # nginx サービス（HTTPS対応）
   web:
