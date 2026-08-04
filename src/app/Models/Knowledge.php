@@ -10,6 +10,9 @@ class Knowledge extends Model
 {
     use HasFactory, SoftDeletes;
 
+    // 複数形の推論に頼ると 'knowledges' になり得るため、テーブル名を明示する
+    protected $table = 'knowledge';
+
     protected $fillable = [
         'title',
         'content',
