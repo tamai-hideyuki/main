@@ -1,11 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Response;
-use App\Http\Controllers\Chat\ChatDataController;
+use App\Http\Controllers\Chat\KnowledgeController;
 use App\Http\Controllers\Tetris\TetrisController;
-use App\Http\Controllers\ImageGeneration\PythonScriptController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,15 +34,10 @@ Route::get('/chat', function () {
 Route::get('/knowledge', function () {
     return view('knowledge.knowledge');
 });
-Route::get('/teach', function () {
-    return view('knowledge.teach');
-});
-
-
-Route::get('/chat-data', [ChatDataController::class, 'index']);
-Route::get('/chat-data-view', function(){
-    return view('chat.data');
-});
+// 知識登録フォーム。ビューが $existingTags / $categories を参照するため、
+// クロージャではなくコントローラ経由で表示する。
+Route::get('/teach', [KnowledgeController::class, 'create']);
+Route::post('/teach', [KnowledgeController::class, 'store']);
 
 //-------------------------------------
 // ゲーム関連のルート
@@ -71,9 +63,10 @@ Route::get('/url', function () {
 
 
 //----------------------------------------
-// 画像生成を実行するルート
-Route::get('/generate-icon', [PythonScriptController::class, 'generateIcon']);
-// アイコン生成ページを表示するルートを追加
-Route::get('/generate-icon-page', function () {
-    return view('imagegeneration.generate_icon');
-});
+// 画像生成（/generate-icon, /generate-icon-page）は現在の構成では動作しないため
+// 一旦ルートごと外している。復活させるには次が必要:
+//   1. compose.yml で ./python_scripts をコンテナにマウントする
+//      （現在は ./src しかマウントしておらず、スクリプトに到達できない）
+//   2. php の Dockerfile に python3 と Pillow を追加する
+//   3. PythonScriptController のパスを実際の配置に合わせる
+//      （base_path('scripts/generate_icon.py') は存在しない）
