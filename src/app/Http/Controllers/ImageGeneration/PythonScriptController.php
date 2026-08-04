@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\ImageGeneration;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 
 class PythonScriptController extends Controller
 {
