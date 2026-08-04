@@ -1,2 +1,10 @@
 .env
 .idea/
+
+# SSL 秘密鍵・証明書はリポジトリに含めない。
+# クローン後に ./shellscript/docker/generate-certs.sh で生成すること。
+docker/nginx/ssl/*.pem
+docker/nginx/ssl/*.key
+docker/nginx/ssl/*.crt
+docker/nginx/ssl/*.csr
+docker/nginx/ssl/*.srl
